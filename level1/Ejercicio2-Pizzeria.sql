@@ -145,3 +145,85 @@ CREATE TABLE detalle_pedido (
     FOREIGN KEY (pedido_id) REFERENCES pedido(id_pedido),
     FOREIGN KEY (producto_id) REFERENCES producto(id_producto)
 );
+
+
+-- - *************** INSERTS *************
+
+-- DIRECCIONES
+INSERT INTO direccion (calle, numero, localidad, provincia, codigo_postal, pais)
+VALUES
+('Calle Pizza', 1, 'Barcelona', 'Barcelona', '08001', 'España'),
+('Av Italia', 20, 'Barcelona', 'Barcelona', '08002', 'España'),
+('Calle Centro', 5, 'Madrid', 'Madrid', '28001', 'España');
+
+-- TIPOS
+INSERT INTO tipo_empleado (nombre_tipo)
+VALUES ('Cocinero'), ('Repartidor');
+
+INSERT INTO tipo_producto (nombre_tipo_producto)
+VALUES ('Pizza'), ('Hamburguesa'), ('Bebida');
+
+INSERT INTO categoria (nombre_categoria)
+VALUES ('Clasicas'), ('Especiales');
+
+-- TIENDA
+INSERT INTO tienda (nombre_tienda, direccion_id)
+VALUES ('Pizzeria BCN', 1);
+
+-- EMPLEADOS
+INSERT INTO empleado (tienda_id, nombre_empleado, apellido_empleado, nif, telefono, direccion_id, tipo_empleado_id)
+VALUES
+(1, 'Luis', 'Garcia', '12345678A', '600123123', 1, 2),
+(1, 'Marta', 'Diaz', '23456789B', '600456456', 2, 1);
+
+-- CLIENTES
+INSERT INTO cliente (nombre_cliente, apellidos, direccion_id, telefono)
+VALUES
+('Pedro', 'Martinez', 2, '600111222'),
+('Laura', 'Sanchez', 3, '600333444');
+
+-- PRODUCTOS
+INSERT INTO producto (nombre_producto, descripcion, precio_producto, tipo_producto_id, categoria_id)
+VALUES
+('Coca Cola', 'Bebida lata', 2.50, 3, NULL),
+('Pizza Margarita', 'Tomate queso', 10.00, 1, 1);
+
+-- PEDIDOS
+INSERT INTO pedido (cliente_id, tienda_id, empleado_id, tipo_pedido, fecha, precio_total_pedido)
+VALUES
+(1, 1, 1, 'Domicilio', '2025-01-01 13:00:00', 12.50),
+(2, 1, 1, 'Domicilio', '2025-02-01 14:00:00', 2.50);
+
+-- DETALLE PEDIDO
+INSERT INTO detalle_pedido (pedido_id, producto_id, cantidad, precio_unitario)
+VALUES
+(1, 1, 1, 2.50),
+(1, 2, 1, 10.00),
+(2, 1, 1, 2.50);
+
+
+-- ********** CONSULTAS *********
+
+-- Lista cuántos productos de tipo “Bebidas” se han vendido en una determinada localidad.
+-- Bebidas vendidas en Barcelona
+SELECT d.localidad,
+SUM(dp.cantidad) total_bebidas
+FROM detalle_pedido dp
+JOIN producto pr ON dp.producto_id = pr.id_producto
+JOIN tipo_producto tp ON pr.tipo_producto_id = tp.id_tipo_producto
+JOIN pedido pe ON dp.pedido_id = pe.id_pedido
+JOIN cliente c ON pe.cliente_id = c.id_cliente
+JOIN direccion d ON c.direccion_id = d.id_direccion
+WHERE tp.nombre_tipo_producto = 'Bebida'
+AND d.localidad = 'Barcelona'
+GROUP BY d.localidad;
+
+
+
+-- Lista cuántos pedidos ha efectuado un determinado empleado/a.
+SELECT e.nombre_empleado,
+COUNT(pe.id_pedido) total_pedidos
+FROM empleado e
+JOIN pedido pe ON e.id_empleado = pe.empleado_id
+GROUP BY e.nombre_empleado;
+

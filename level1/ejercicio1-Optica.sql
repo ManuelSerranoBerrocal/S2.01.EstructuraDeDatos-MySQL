@@ -140,7 +140,87 @@ FOREIGN KEY (gafa_id) REFERENCES gafas(id_gafa)
 );
 
 
+-- ******** INSERTS *********
 
+-- DIRECCIONES
+INSERT INTO direccion (calle, numero, ciudad, codigo_postal, pais)
+VALUES 
+('Calle Mayor', 10, 'Barcelona', '08001', 'España'),
+('Av Diagonal', 200, 'Barcelona', '08018', 'España'),
+('Gran Via', 50, 'Madrid', '28001', 'España');
+
+-- PROVEEDORES
+INSERT INTO proveedor (nombre_proveedor, direccion_id, telefono, NIF)
+VALUES
+('Proveedor Vision SL', 1, '600111222', 'B12345678'),
+('Optica Global SA', 2, '600333444', 'B87654321');
+
+-- TIPO MONTURA
+INSERT INTO tipo_montura (nombre_montura)
+VALUES ('Pasta'), ('Metalica'), ('Flotante');
+
+-- CRISTALES
+
+INSERT INTO cristal (graduacion_izquierda, graduacion_derecha, color_cristal_izquierda, color_cristal_derecha)
+VALUES
+(1.25, 1.50, 'Transparente', 'Transparente'),
+(2.00, 2.25, 'Azulado', 'Azulado');
+
+
+-- MARCAS
+
+INSERT INTO marca (nombre_marca, proveedor_id)
+VALUES
+('RayBan', 1),
+('Oakley', 2);
+
+
+-- EMPLEADOS
+
+INSERT INTO empleado (nombre_empleado, direccion_id, telefono, email, fecha_contrato)
+VALUES
+('Juan Perez', 1, '600555666', 'juan@optica.com', '2022-01-01'),
+('Maria Lopez', 2, '600777888', 'maria@optica.com', '2023-02-01');
+
+
+-- CLIENTES
+
+INSERT INTO cliente (nombre_cliente, direccion_id, telefono, email, fecha_registro)
+VALUES
+('Carlos Ruiz', 3, '600999000', 'carlos@mail.com', '2024-01-01'),
+('Ana Torres', 1, '600111999', 'ana@mail.com', '2024-03-01');
+
+
+-- MONTURAS
+
+INSERT INTO montura (tipo_montura_id, color_montura)
+VALUES
+(1, 'Negro'),
+(2, 'Plata');
+
+
+-- GAFAS
+
+INSERT INTO gafas (marca_id, montura_id, cristal_id, precio, modelo)
+VALUES
+(1, 1, 1, 150.00, 'RB Classic'),
+(2, 2, 2, 220.00, 'Oak Sport');
+
+
+-- VENTAS
+
+INSERT INTO venta (empleado_id, cliente_id, fecha_venta)
+VALUES
+(1, 1, '2025-01-10 10:00:00'),
+(2, 2, '2025-03-15 12:00:00');
+
+
+-- DETALLE VENTA
+
+INSERT INTO detalle_venta (venta_id, gafa_id, cantidad, precio_unitario)
+VALUES
+(1, 1, 2, 150),
+(2, 2, 1, 220);
  
 
 
